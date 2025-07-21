@@ -17,7 +17,9 @@ services:
       DICOM_WEB_PLUGIN_ENABLED: "true"
 
       # the webservice to call to get authorizations
+      ORTHANC__AUTHORIZATION__WEB_SERVICE_IDENTIFIER: "example-identifier"
       ORTHANC__AUTHORIZATION__WEB_SERVICE: "http://orthanc-auth-service:8000/"
+      ORTHANC__AUTHORIZATION__WEB_SERVICE_TOKEN_CREATION_BASE_URL: "http://orthanc-auth-service:8000/token"
       # the key of the HTTP header that is used to identify the user
       # Although the token is passed as an url parameters to the viewer,
       # internally, it is transformed into a HTTP header

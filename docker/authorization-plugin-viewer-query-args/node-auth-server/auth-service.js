@@ -48,6 +48,7 @@ var server = http.createServer(function(request, response) {
     });
 
     request.on('end', function () {
+      console.log('Received request for ' + request.url);
       console.log('Received authorization request: ' + body);
       console.log('HTTP headers: ' + JSON.stringify(request.headers));
 
@@ -55,9 +56,35 @@ var server = http.createServer(function(request, response) {
 
       grantAccess(response, authQuery["token-key"], authQuery["token-value"], authQuery["level"], authQuery["orthanc-id"]);
     });
-    
+
+  } else if (request.method == 'PUT') { // any PUT request received by this server is considered to be a token creation request coming from Orthanc
+
+    var body = '';
+
+    request.on('data', function (data) {
+      body += data;
+    });
+
+    request.on('end', function () {
+      console.log('Received request for ' + request.url);
+      console.log('Received token creation request: ' + body);
+      console.log('HTTP headers: ' + JSON.stringify(request.headers));
+
+      const answer = {
+        request: body,
+        token: "resource-token",
+      };
+
+      console.log('Answering with: ' + JSON.stringify(answer));
+
+      response.writeHead(200, { 'Content-Type': 'application/json' });
+      response.end(JSON.stringify(answer));
+    });
+
   } else {
-  
+
+    console.log('Received request ', request);
+
     response.writeHead(405);
     response.end();
   }
