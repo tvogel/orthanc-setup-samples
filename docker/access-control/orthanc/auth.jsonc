@@ -1,7 +1,8 @@
 {
     "AuthenticationEnabled": false,
     "Authorization": {
-        "WebService": "http://auth-service:8000/auth/validate",
+        // "WebService": "http://auth-service:8000/auth/validate",
+        "WebService": "http://auth-service-v6:8000/auth/validate",
         // define 2 headers, one for basic auth and one for api-keys
         "TokenHttpHeaders": [
             "Authorization",

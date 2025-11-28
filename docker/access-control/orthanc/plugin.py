@@ -1,3 +1,4 @@
+import socket
 import orthanc
 import json
 import pprint
@@ -87,3 +88,19 @@ def OnRestToolsFind(output, uri, **request):
         output.AnswerBuffer(json.dumps(answers), 'application/json')
 
 orthanc.RegisterRestCallback('/tools/find', OnRestToolsFind)
+
+# write IPv6 address of auth-service to /etc/hosts as auth-service-v6 for exhibiting th IPv6 problem
+def write_auth_service_ipv6_to_hosts():
+    try:
+        addrinfo = socket.getaddrinfo("auth-service", None, socket.AF_INET6)
+        ipv6_address = addrinfo[0][4][0]
+        if ipv6_address:
+            with open("/etc/hosts", "a") as hosts_file:
+                hosts_file.write(f"\n{ipv6_address}\tauth-service-v6\n")
+            print(f"Wrote auth-service IPv6 address {ipv6_address} to /etc/hosts as auth-service-v6")
+        else:
+            print("No IPv6 address found for auth-service")
+    except Exception as e:
+        print(f"Error writing auth-service IPv6 to /etc/hosts: {e}")
+
+write_auth_service_ipv6_to_hosts()

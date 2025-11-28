@@ -92,3 +92,7 @@ services:
 volumes:
   orthanc-storage:
   orthanc-db:
+
+networks:
+   default:
+     enable_ipv6: true
